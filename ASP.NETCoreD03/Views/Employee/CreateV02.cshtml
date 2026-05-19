@@ -1,0 +1,45 @@
+﻿@model EmployeeCreateVM
+
+<h1 style="color:green; text-align:center;">
+    Create New Employee V02
+</h1>
+
+<br />
+<hr />
+<br />
+
+<form action="~/Employee/CreateV02" method="post">
+
+    <div class="mb-3 form-group">
+        <label for="Name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="Name" name="Name" required />
+    </div>
+
+    <div class="mb-3 form-group">
+        <label for="Age" class="form-label">Age</label>
+        <input type="number" class="form-control" id="Age" name="Age" required />
+    </div>
+
+    <div class="mb-3 form-group">
+        <label for="Salary" class="form-label">Salary</label>
+        <input type="number" class="form-control" id="Salary" name="Salary" required />
+    </div>
+
+    <div class="mb-3 form-group">
+        <label for="DepartmentId" class="form-label">Department</label>
+        <select class="form-select" id="DepartmentId" name="DepartmentId" required>
+            <option value="">-- Select Department --</option>
+            @foreach (var dept in Model.Departments)
+            {
+                <option value="@dept.Value">@dept.Text</option>
+            }
+        </select>
+    </div>
+
+
+    <div class="d-flex justify-content-center gap-3">
+        <input type="submit" class="btn btn-success" value="Create" />
+        <a href="~/Employee/Index" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>
